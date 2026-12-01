@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>POTATO XO - X & Y Generator</title>
+    <title>F1N4L.X VIP - 灵敏度与 X-Y 生成器</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif;
         }
 
         body {
@@ -21,7 +21,7 @@
             align-items: center;
         }
 
-        /* ================= HALAMAN 1: LOGIN TANPA PW ================= */
+        /* ================= 第一页：免密登录 (LOGIN TANPA PW) ================= */
         #login-screen {
             display: flex;
             flex-direction: column;
@@ -44,7 +44,7 @@
 
         .brand-title span {
             color: #ff1a1a;
-            text-shadow: 0 0 15px rgba(255, 26, 26, 0.8);
+            text-shadow: 0 0 15px rgba(255, 26, 26, 0.85);
         }
 
         .login-input {
@@ -68,4 +68,320 @@
 
         .login-input:focus {
             border-color: #ff1a1a;
-            box-shadow: 0 0 12px rgba(255, 26, 26, 0.25
+            box-shadow: 0 0 12px rgba(255, 26, 26, 0.25);
+        }
+
+        .unlock-btn {
+            padding: 14px 34px;
+            background-color: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .unlock-btn:hover {
+            background-color: #ff1a1a;
+            border-color: #ff1a1a;
+            box-shadow: 0 0 18px rgba(255, 26, 26, 0.6);
+        }
+
+        /* ================= 第二页：灵敏度生成器 (GENERATOR) ================= */
+        #main-screen {
+            display: none;
+            width: 100%;
+            max-width: 450px;
+            padding-bottom: 40px;
+        }
+
+        .top-bar {
+            width: 100%;
+            padding: 18px 20px;
+            background-color: #0d0d0d;
+            border-bottom: 1px solid #1f1f1f;
+            text-align: center;
+        }
+
+        .top-bar .brand-title {
+            font-size: 1.4rem;
+            margin-bottom: 0;
+            letter-spacing: 4px;
+        }
+
+        .user-tag {
+            font-size: 0.72rem;
+            color: #888;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .content-wrap {
+            padding: 20px 16px;
+        }
+
+        /* 选择设备品牌卡片 */
+        .device-card {
+            background-color: #111111;
+            border: 1px solid #1f1f1f;
+            border-left: 4px solid #ff1a1a;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .card-label {
+            display: block;
+            font-size: 0.75rem;
+            color: #999999;
+            letter-spacing: 1.2px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .device-select {
+            width: 100%;
+            padding: 14px;
+            background-color: #181818;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* 模式选择按钮 */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .mode-card {
+            background-color: #111111;
+            border: 1px solid #222222;
+            border-radius: 12px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .mode-card.active {
+            border-color: #ff1a1a;
+            background-color: #1a0808;
+            box-shadow: 0 0 15px rgba(255, 26, 26, 0.2);
+        }
+
+        .mode-icon {
+            font-size: 1.3rem;
+            color: #ff1a1a;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .mode-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* 红色主生成按钮 */
+        .generate-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: #e60000;
+            border: none;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            box-shadow: 0 0 22px rgba(230, 0, 0, 0.55);
+            transition: 0.2s;
+        }
+
+        .generate-btn:active {
+            transform: scale(0.98);
+        }
+
+        .status-text {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #555555;
+            letter-spacing: 1.5px;
+            margin-top: 14px;
+        }
+
+        /* 结果展示面板 */
+        .result-panel {
+            display: none;
+            margin-top: 22px;
+            background-color: #111111;
+            border: 1px solid #262626;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .result-header {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #ff1a1a;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 10px;
+        }
+
+        .sensi-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 4px;
+            border-bottom: 1px solid #1a1a1a;
+            font-size: 0.88rem;
+        }
+
+        .sensi-row span:first-child {
+            color: #bbbbbb;
+        }
+
+        .sensi-val {
+            font-weight: 800;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .xy-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .xy-item {
+            background-color: #181818;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .xy-label {
+            font-size: 0.72rem;
+            color: #888888;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .xy-num {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #ff1a1a;
+        }
+
+        .copy-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 第一页：免密登录 -->
+    <div id="login-screen">
+        <div class="brand-title">F1N4L.X <span>VIP</span></div>
+        <input type="text" id="player-input" class="login-input" placeholder="输入游戏昵称（无需密码）..." autocomplete="off">
+        <button class="unlock-btn" onclick="unlockAccess()">解锁进入 🔑</button>
+    </div>
+
+    <!-- 第二页：灵敏度与 X-Y 生成器 -->
+    <div id="main-screen">
+        <div class="top-bar">
+            <div class="brand-title">F1N4L.X <span>SENSI</span></div>
+            <div class="user-tag" id="user-display">玩家: VIP 用户</div>
+        </div>
+
+        <div class="content-wrap">
+            <!-- 选择设备品牌 -->
+            <div class="device-card">
+                <span class="card-label">选择设备品牌：</span>
+                <select id="device-brand" class="device-select">
+                    <option value="">-- 请选择你的手机型号 --</option>
+                    <option value="iphone">苹果 iPhone / iOS</option>
+                    <option value="samsung">三星 Samsung</option>
+                    <option value="xiaomi">小米 / 红米 Redmi / POCO</option>
+                    <option value="oppo">OPPO / 一加 OnePlus / 真我 Realme</option>
+                    <option value="vivo">vivo / iQOO</option>
+                    <option value="huawei">华为 Huawei / 荣耀 Honor</option>
+                    <option value="rog">华硕 ROG / 游戏手机</option>
+                </select>
+            </div>
+
+            <!-- 模式选择 -->
+            <div class="mode-grid">
+                <div class="mode-card active" id="mode-regedit" onclick="selectMode('regedit')">
+                    <div class="mode-icon">&lt;/&gt;</div>
+                    <div class="mode-name">注册表优化</div>
+                </div>
+                <div class="mode-card" id="mode-macro" onclick="selectMode('macro')">
+                    <div class="mode-icon">⌖</div>
+                    <div class="mode-name">压枪宏 X-Y</div>
+                </div>
+            </div>
+
+            <!-- 生成按钮 -->
+            <button class="generate-btn" onclick="generateConfig()">生成灵敏度 ⚙️⚙️</button>
+            <div class="status-text" id="status-msg">等待选择设备...</div>
+
+            <!-- 结果输出 -->
+            <div class="result-panel" id="result-panel">
+                <div class="result-header" id="result-title">VIP 专属参数配置</div>
+                
+                <div class="sensi-row">
+                    <span>全局镜头灵敏度 (General)</span>
+                    <span class="sensi-val" id="val-gen">0</span>
+                </div>
+                <div class="sensi-row">
+                    <span>红点瞄准镜 (Red Dot)</span>
+                    <span class="sensi-val" id="val-red">0</span>
+                </div>
+                <div class="sensi-row">
+                    <span>二倍镜 (2x Scope)</span>
+                    <span class="sensi-val" id="val-2x">0</span>
+                </div>
+                <div class="sensi-row">
+                    <span>四倍镜 (4x Scope)</span>
+                    <span class="sensi-val" id="val-4x">0</span>
+                </div>
+                <div class="sensi-row">
+                    <span>狙击镜 (AWM Scope)</span>
+                    <span class="sensi-val" id="val-awm">0</span>
+                </div>
+
+                <!-- X & Y 轴 -->
+                <div class="xy-box">
+                    <div class="xy-item">
+                        <span class="xy-label">X 轴 (水平移动)</span>
+                        <span class="xy-num" id="val-x">0.00</span>
+                    </div>
+                    <div class="xy-item">
+                        <span class="xy-label">Y 轴 (垂直拉枪)</span>
+                        <span class="xy-num" id="val-y">0
